@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajay Jada | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8e1f4, #ffe4c4, #d6f1ff);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #222;
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+    }
+
+    nav .logo {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #222;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #0077b6;
+    }
+
+    section {
+      padding: 6rem 10%;
+    }
+
+    #home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+
+    .hero-card h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #0077b6, #00b4d8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-card p {
+      margin-top: 1rem;
+      color: #444;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      background: linear-gradient(90deg, #0077b6, #00b4d8);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* About Section */
+    #about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+      text-align: center;
+      justify-content: center;
+    }
+
+    #about .circle-name {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    #about .content {
+      max-width: 600px;
+    }
+
+    #about h2 {
+      color: #0077b6;
+      margin-bottom: 1rem;
+    }
+
+    #about .details {
+      margin-top: 1.5rem;
+      text-align: left;
+      line-height: 1.8;
+      background: rgba(255,255,255,0.4);
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    /* Skills */
+    #skills {
+      text-align: center;
+    }
+
+    .skill-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill {
+      background: rgba(255,255,255,0.5);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.8);
+    }
+
+    .skill i {
+      font-size: 2rem;
+      color: #0077b6;
+    }
+
+    /* Profiles */
+    #profiles {
+      text-align: center;
+    }
+
+    .profile-grid {
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .profile {
+      background: rgba(255,255,255,0.5);
+      border-radius: 1rem;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .profile:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.8);
+      color: #0077b6;
+    }
+
+    .profile i {
+      font-size: 1.5rem;
+      color: #0077b6;
+    }
+
+    /* Projects */
+    #projects {
+      text-align: center;
+    }
+
+    .project-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project {
+      background: rgba(255,255,255,0.5);
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      transition: all 0.4s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.8);
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: rgba(255,255,255,0.5);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 0.8rem;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #0077b6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #444;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 768px) {
+      #about {
+        text-align: center;
+      }
+      #about .details {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">Ajay Jada</div>
+    <ul>
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#profiles" class="nav-link">Profiles</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero-card reveal">
+      <h1>Hi, I'm <strong>Ajay Jada</strong></h1>
+      <p>A passionate Front-End Developer who loves turning ideas into elegant web experiences.</p>
+      <a href="https://drive.google.com/uc?export=download&id=1TrvNZXbpnUu0zNDLgLxOmYOaHnmflJ00" download="Ajay Resume.pdf" class="btn" target="_blank">
+        View Resume
+      </a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="circle-name">AJ</div>
+    <div class="content reveal">
+      <h2>About Me</h2>
+      <p>
+        Aspiring Python Full-Stack Developer skilled in HTML, CSS, JavaScript, React, and Python seeking to contribute 
+        to building scalable web applications and enhance expertise in cloud and AI technologies. I'm always learning and experimenting with modern web technologies to enhance user experience.
+      </p>
+
+      <div class="details">
+        <p>📍 <strong>Location:</strong> Rajahmundry</p>
+        <p>🎓 <strong>Education:</strong> B.Tech (CSE)</p>
+        <p>💼 <strong>Experience:</strong> Fresher</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="reveal">My Skills</h2>
+    <div class="skill-grid">
+      <div class="skill reveal"><i class="fab fa-html5"></i><p>HTML</p></div>
+      <div class="skill reveal"><i class="fab fa-css3-alt"></i><p>CSS</p></div>
+      <div class="skill reveal"><i class="fab fa-js"></i><p>JavaScript</p></div>
+      <div class="skill reveal"><i class="fab fa-python"></i><p>Python</p></div>
+      <div class="skill reveal"><i class="fab fa-react"></i><p>React</p></div>
+    </div>
+  </section>
+
+  <section id="profiles">
+    <h2 class="reveal">Profiles</h2>
+    <div class="profile-grid">
+      <a href="https://github.com/AjayJada" target="_blank" class="profile reveal"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/ajay-jada-09987b259/" target="_blank" class="profile reveal"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://leetcode.com/u/Ajay_Jada/" target="_blank" class="profile reveal"><i class="fa-solid fa-code"></i> LeetCode</a>
+      <a href="https://www.hackerrank.com/profile/ajayjadassg" target="_blank" class="profile reveal"><i class="fab fa-hackerrank"></i> HackerRank</a>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="reveal">Projects</h2>
+    <div class="project-grid">
+      <div class="project reveal">
+        <h3>To-Do List App</h3>
+        <p>A simple yet dynamic to-do list built with HTML, CSS, and JavaScript to manage daily tasks efficiently.</p>
+        <a href="https://ajayjada.github.io/To-Do-List/" class="btn" target="_blank">View Project</a>
+      </div>
+      <div class="project reveal">
+        <h3>Portfolio Website</h3>
+        <p>A modern, responsive personal portfolio showcasing my web development skills, projects, and contact details.</p>
+        <a href="#" class="btn" target="_blank">View Project</a>
+      </div>
+      <div class="project reveal">
+        <h3>Student Attendance System</h3>
+        <p>A web-based system to manage and track student attendance efficiently using HTML, CSS, and JavaScript.</p>
+        <a href="https://ajayjada.github.io/Student-Attendance-System/" class="btn" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="reveal">Contact Me</h2>
+    <form action="mailto:ajayjadao5@gmail.com" method="post" enctype="text/plain" class="reveal">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Ajay Jada | Designed with ❤️</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 150;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
